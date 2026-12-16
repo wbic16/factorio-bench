@@ -27,13 +27,13 @@ def make_synthetic_fixture():
         handoff = {
             "ok": True, "mode": "live", "sha256": SYNTH_SHA, "save": "handoff.zip",
             "bytes": 1024, "zip_crc_valid": True, "expected_seats": 1,
-            "frozen": {"tick": 7608, "paused": True, "engine": "2.0.77", "player_count": 1,
+            "frozen": {"tick": 7608, "paused": True, "engine": "2.1.25", "player_count": 1,
                        "connected_count": 1, "has_dst_world_inspect": True, "ticks_to_run": 0},
             "witness": {"characters": [{"unit_number": 81}], "rehearsal_stopped": False, "schema_version": "v2"},
         }
         inspect = {
             "kind": "inspect", "world_id": "inspect", "completed": True, "source_sha256": SYNTH_SHA,
-            "engine": "2.0.77", "loaded_tick": 7608, "tick": 7608, "end_tick": 7608,
+            "engine": "2.1.25", "loaded_tick": 7608, "tick": 7608, "end_tick": 7608,
             "_meta": {"source_sha256": SYNTH_SHA, "ticks_requested": 1, "world_id": "inspect"},
             "critical_active": True, "ghosts": 0,
             "held": dict(grade.KIT),
@@ -62,7 +62,7 @@ def make_synthetic_fixture():
             traces[f"trace-{pname}.json"] = {
                 "kind": "profile", "world_id": pname, "profile": pname,
                 "completed": True, "rehearsal_stopped": True, "source_sha256": SYNTH_SHA,
-                "engine": "2.0.77", "loaded_tick": 7608, "end_tick": 7608 + grade.SETTLE_TICKS + duration,
+                "engine": "2.1.25", "loaded_tick": 7608, "end_tick": 7608 + grade.SETTLE_TICKS + duration,
                 "_meta": {"source_sha256": SYNTH_SHA, "ticks_requested": grade.SETTLE_TICKS + duration + 10,
                           "world_id": pname},
                 "duration": duration, "settle_ticks": grade.SETTLE_TICKS,

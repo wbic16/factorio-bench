@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 EXPECTED_TASK_COUNT = 41
 EXPECTED_SCHEMA_VERSION = "1.4"
-EXPECTED_FACTORIO_VERSION = "2.0.77"
+EXPECTED_FACTORIO_VERSION = "2.1.25"
 DEFAULT_BASE_IMAGE = f"factorio-world:{EXPECTED_FACTORIO_VERSION}"
 EXPECTED_AGENT_TIMEOUT = 21600
 EXPECTED_DEFAULT_VERIFIER_TIMEOUT = 1800
@@ -509,9 +509,9 @@ def validate_repo(
                     if not isinstance(meta, dict):
                         errors.append(f"{slug}: {info_json.relative_to(task_dir)} must be a JSON object")
                         continue
-                    if meta.get("factorio_version") != "2.0":
+                    if meta.get("factorio_version") != "2.1":
                         errors.append(
-                            f"{slug}: {info_json.relative_to(task_dir)} expected factorio_version='2.0', "
+                            f"{slug}: {info_json.relative_to(task_dir)} expected factorio_version='2.1', "
                             f"got {meta.get('factorio_version')!r}"
                         )
                     mod_name = meta.get("name")

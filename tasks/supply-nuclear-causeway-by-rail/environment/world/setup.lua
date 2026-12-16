@@ -2,7 +2,7 @@ local surface, player = game.surfaces[1], game.players[1]
 assert(player and player.index == 1 and not storage.causeway)
 local force = player.force
 local d = defines.direction
-assert(script.active_mods.base == "2.0.77")
+assert(script.active_mods.base == "2.1.25")
 game.tick_paused = true
 if player.controller_type == defines.controllers.cutscene then player.exit_cutscene() end
 assert(player.controller_type == defines.controllers.character)

@@ -4,7 +4,7 @@ if player.controller_type == defines.controllers.cutscene then
 end
 
 do
-  assert(script.active_mods.base == '2.0.77')
+  assert(script.active_mods.base == '2.1.25')
   local denied = {
     'import_blueprint_string','export_blueprint','alternative_copy','select_blueprint_entities','alt_select_blueprint_entities','open_item',
     'import_blueprint',

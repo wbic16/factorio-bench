@@ -2,7 +2,7 @@ local q=storage.siege
 local p=game.players[1]
 assert(#game.players==1 and p.index==1 and not q.player)
 local s=game.surfaces[1]
-assert(script.active_mods.base=="2.0.77")
+assert(script.active_mods.base=="2.1.25")
 if p.controller_type==defines.controllers.cutscene then p.exit_cutscene() end
 assert(p.controller_type==defines.controllers.character)
 p.admin=false

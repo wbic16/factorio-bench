@@ -30,5 +30,5 @@ for _,record in ipairs(q.protected) do
     end
   end
 end
-assert(script.active_mods.base == '2.0.77')
+assert(script.active_mods.base == '2.1.25')
 game.ticks_to_run=1

@@ -1,4 +1,4 @@
--- Canonical Factorio 2.0.77 DST verifier Lua helpers (pure observation, zero thresholds).
+-- Canonical Factorio 2.1.25 DST verifier Lua helpers (pure observation, zero thresholds).
 local dst = {}
 
 function dst.read_input()

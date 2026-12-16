@@ -95,13 +95,13 @@ def synthetic_fixture():
     handoff = {
         "ok": True, "sha256": SYNTH_SHA, "save": "handoff.zip", "bytes": 1024, "zip_crc_valid": True,
         "expected_seats": 1,
-        "frozen": {"tick": 300, "paused": True, "engine": "2.0.77", "player_count": 1,
+        "frozen": {"tick": 300, "paused": True, "engine": "2.1.25", "player_count": 1,
                    "connected_count": 1, "has_dst_world_inspect": True, "ticks_to_run": 0},
         "witness": {"character_unit": 29, "rehearsal_stopped": False, "schema_version": "v2"},
     }
     inspect = {
         "kind": "inspect", "world_id": "inspect", "completed": True, "dst_world": True,
-        "engine": "2.0.77", "source_sha256": SYNTH_SHA, "loaded_tick": 300, "tick": 300, "end_tick": 300,
+        "engine": "2.1.25", "source_sha256": SYNTH_SHA, "loaded_tick": 300, "tick": 300, "end_tick": 300,
         "_meta": {"source_sha256": SYNTH_SHA, "ticks_requested": 1, "world_id": "inspect"},
         "actor": {"valid": True, "reasons": {}, "player_count": 1, "connected_count": 0,
                   "seats": [{"index": 1, "name": "engineer", "connected": False, "controller_type": 1,

@@ -15,12 +15,12 @@
 [![Harbor Hub](https://img.shields.io/badge/Harbor%20Hub-olamlabs%2Ffactorio--bench-000000?style=flat-square)](https://hub.harborframework.com/datasets/olamlabs/factorio-bench)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-olamlabs%2Ffactorio--bench-000000?style=flat-square)](https://huggingface.co/datasets/olamlabs/factorio-bench)
 [![Format](https://img.shields.io/badge/format-Harbor%201.4-000000?style=flat-square)](https://github.com/harbor-framework/harbor)
-[![Factorio](https://img.shields.io/badge/Factorio-2.0.77-000000?style=flat-square)](#1-build-the-factorio-2077-base-image-one-time-setup)
+[![Factorio](https://img.shields.io/badge/Factorio-2.1.25-000000?style=flat-square)](#1-build-the-factorio-2125-base-image-one-time-setup)
 [![License](https://img.shields.io/badge/license-Apache--2.0-000000?style=flat-square)](https://github.com/olamlabs/factorio-bench/blob/main/LICENSE)
 
 **A frontier agent evaluation benchmark with 41 tasks in [Harbor](https://github.com/harbor-framework/harbor) format assessing systems thinking, spatial reasoning, computer use, and technical creativity through Factorio 2.0.**
 
-> *FactorioBench has no official affiliation with Wube Software Ltd.* All intellectual property rights to Factorio belong to Wube Software Ltd., no game files or assets are included in this repo, and you must own a legitimate copy of Factorio to run FactorioBench ([setup instructions](#1-build-the-factorio-2077-base-image-one-time-setup) · [License & Factorio Notice](#license-and-factorio-notice)).
+> *FactorioBench has no official affiliation with Wube Software Ltd.* All intellectual property rights to Factorio belong to Wube Software Ltd., no game files or assets are included in this repo, and you must own a legitimate copy of Factorio to run FactorioBench ([setup instructions](#1-build-the-factorio-2125-base-image-one-time-setup) · [License & Factorio Notice](#license-and-factorio-notice)).
 
 FactorioBench evaluates frontier AI agents on complex systems engineering, creative spatial reasoning, debugging, circuit logic, transport logistics, resource management, and real-time base defense under adversarial pressure across 41 distinct Factorio worlds. Each task is a self-contained scenario requiring a different style of engineering solution.
 
@@ -83,9 +83,9 @@ verifier/
 
 What is specific to FactorioBench:
 
-- **Native Linux desktop, zero custom tooling:** Live Factorio `2.0.77` runs on `DISPLAY=:99` (`1280×720`) while the agent runs as unprivileged user `agent` with `xdotool`, `scrot`, full internet access, and freedom to install user-space packages or write scripts and bots. Game files live in `/var/game` (`0700`, owned by `game`), and the in-game character is non-admin (no `/c` Lua console).
+- **Native Linux desktop, zero custom tooling:** Live Factorio `2.1.25` runs on `DISPLAY=:99` (`1280×720`) while the agent runs as unprivileged user `agent` with `xdotool`, `scrot`, full internet access, and freedom to install user-space packages or write scripts and bots. Game files live in `/var/game` (`0700`, owned by `game`), and the in-game character is non-admin (no `/c` Lua console).
 - **Pause-while-thinking clock (`environment/clock.py`):** An invisible X11 socket proxy automatically pauses `game.tick` while the model thinks or runs non-display commands, and unpauses only while an `agent` session touches display `:99` (plus a 0.1 s tail). Thinking, reading docs, and writing code cost zero in-game ticks, and a plain `sleep` does not advance the factory.
-- **Engine-native permissions (`LuaPermissionGroup`):** Map editor, blueprint library, permission-group editing, and blueprint string import/export are disabled natively through Factorio `2.0.77`. Normal in-world copy and paste (`Ctrl+C`/`Ctrl+V`) stays enabled.
+- **Engine-native permissions (`LuaPermissionGroup`):** Map editor, blueprint library, permission-group editing, and blueprint string import/export are disabled natively through Factorio `2.1.25`. Normal in-world copy and paste (`Ctrl+C`/`Ctrl+V`) stays enabled.
 - **Deterministic headless replay grading (`tests/dst/`):** When the agent stops, `tests/test.sh` grades physical in-world outcomes only:
   - **Stage 1 (`tests/dst/handoff.py`):** Stops `clock.py`, captures a SHA-256-verified frozen save, records an integrity witness via `dst_world.inspect`, and verifies actor/permission invariants.
   - **Stage 2 (`tests/dst/dst_runner.py` + per-task verifier mod):** Replays the frozen save in isolated headless `factorio --benchmark` processes (deterministic, zero `game.speed` wall-clock drift), calling the scenario's `remote.add_interface("dst_world", { inspect, stop_rehearsal, reset_shift, start_shift })` hooks across unseen post-handoff demand shifts, outages, or raids (`wave-defense` grades directly from the terminal-state witness).
@@ -95,12 +95,12 @@ What is specific to FactorioBench:
 
 ### Prerequisites
 
-- **Factorio 2.0.77 (bring your own license):** Base game only (Steam or [factorio.com/buy](https://factorio.com/buy); Space Age disabled).
+- **Factorio 2.1.25 (bring your own license):** Base game only (Steam or [factorio.com/buy](https://factorio.com/buy); Space Age disabled).
 - **Host & tooling:** `linux/amd64` host (Factorio's Linux binaries are `x86_64`), Docker with Compose, Python 3.12+, and [Harbor](https://github.com/harbor-framework/harbor) (`v0.26.0+`).
 
-### 1. Build the Factorio 2.0.77 Base Image (One-Time Setup)
+### 1. Build the Factorio 2.1.25 Base Image (One-Time Setup)
 
-Get your username and download token from [factorio.com/profile](https://factorio.com/profile) (Steam owners: **Sign in with Steam** on [factorio.com](https://factorio.com) first, then click **Reveal** next to your token), and build `factorio-world:2.0.77` locally with [`scripts/build-base-image.py`](https://github.com/olamlabs/factorio-bench/blob/main/scripts/build-base-image.py):
+Get your username and download token from [factorio.com/profile](https://factorio.com/profile) (Steam owners: **Sign in with Steam** on [factorio.com](https://factorio.com) first, then click **Reveal** next to your token), and build `factorio-world:2.1.25` locally with [`scripts/build-base-image.py`](https://github.com/olamlabs/factorio-bench/blob/main/scripts/build-base-image.py):
 
 ```bash
 export FACTORIO_USERNAME="your-factorio-username"
@@ -108,13 +108,13 @@ export FACTORIO_TOKEN="your-profile-token"   # or FACTORIO_PASSWORD
 python3 scripts/build-base-image.py
 ```
 
-This pulls the official `2.0.77` server and client from `factorio.com`, verifies SHA-256 checksums, and builds `factorio-world:2.0.77` with no credentials baked into the image (see [`scripts/build-base-image.py`](https://github.com/olamlabs/factorio-bench/blob/main/scripts/build-base-image.py) for `--login`, `--auth-file`, or `--client-tarball` with a local archive from [factorio.com/download/archive/2.0.77](https://factorio.com/download/archive/2.0.77)).
+This pulls the official `2.1.25` server and client from `factorio.com`, verifies SHA-256 checksums, and builds `factorio-world:2.1.25` with no credentials baked into the image (see [`scripts/build-base-image.py`](https://github.com/olamlabs/factorio-bench/blob/main/scripts/build-base-image.py) for `--login`, `--auth-file`, or `--client-tarball` with a local archive from [factorio.com/download/archive/2.1.25](https://factorio.com/download/archive/2.1.25)).
 
 For remote/cloud Harbor runs, push the image once to a **private** container registry (never public) and repoint all task Dockerfiles via [`scripts/set-base-image.py`](https://github.com/olamlabs/factorio-bench/blob/main/scripts/set-base-image.py):
 
 ```bash
-python3 scripts/build-base-image.py --tag registry.example.com/<your-org>/factorio-world:2.0.77 --push
-python3 scripts/set-base-image.py registry.example.com/<your-org>/factorio-world:2.0.77
+python3 scripts/build-base-image.py --tag registry.example.com/<your-org>/factorio-world:2.1.25 --push
+python3 scripts/set-base-image.py registry.example.com/<your-org>/factorio-world:2.1.25
 ```
 
 ### 2. Run Tasks with Harbor
@@ -122,7 +122,7 @@ python3 scripts/set-base-image.py registry.example.com/<your-org>/factorio-world
 Install Harbor (`uv tool install harbor`, or `uv tool install 'harbor[modal]'` for Modal) and run a single task or the full 41-task suite (default `N = 2` attempts per task):
 
 ```bash
-# Run directly from Harbor Hub (after building factorio-world:2.0.77 above)
+# Run directly from Harbor Hub (after building factorio-world:2.1.25 above)
 harbor run -d olamlabs/factorio-bench \
   -a claude-code -m anthropic/claude-fable-5-2 --ak reasoning_effort=high \
   -k 2 --n-concurrent 4

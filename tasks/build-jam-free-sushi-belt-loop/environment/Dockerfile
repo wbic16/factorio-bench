@@ -1,4 +1,4 @@
-ARG FACTORIO_BASE_IMAGE=factorio-world:2.0.77
+ARG FACTORIO_BASE_IMAGE=factorio-world:2.1.25
 FROM ${FACTORIO_BASE_IMAGE}
 RUN apt-get update && apt-get install -y --no-install-recommends x11-utils x11-xserver-utils x11-xkb-utils curl git procps scrot xclip && rm -rf /var/lib/apt/lists/* && python3 -m pip install -q --break-system-packages python-xlib==0.33
 RUN useradd --create-home --uid 1000 agent && useradd --create-home --uid 1001 game && install -d -o game -g game -m 0700 /var/game

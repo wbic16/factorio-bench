@@ -8,7 +8,7 @@ This folder contains the templates, generator, and job config needed to build an
 
 Each generated multi-agent task runs as a Docker Compose project with:
 
-- **`main`**: The unmodified FactorioBench Factorio `2.0.77` server, single GUI client (`DISPLAY=:99`, `1280×720`), pause-on-think `clock.py`, and deterministic DST verifier (`tests/grade.py`).
+- **`main`**: The unmodified FactorioBench Factorio `2.1.25` server, single GUI client (`DISPLAY=:99`, `1280×720`), pause-on-think `clock.py`, and deterministic DST verifier (`tests/grade.py`).
 - **`comms`**: A lightweight HTTP message board (`http://comms:8080/messages`) backed by `/shared/chat.jsonl` inside the shared `/shared` volume. Archived to `artifacts/comms/chat.jsonl` on every trial.
 - **`seat-1` … `seat-N`**: Lightweight Ubuntu 24.04 containers (`uid 1000`, `pid: "service:main"`) mounting `main`'s `/tmp/.X11-unix` and `/shared`, with `xdotool`, `scrot`, `xclip`, and `python-xlib`.
 
@@ -16,7 +16,7 @@ Because every seat shares `main`'s PID namespace and `uid 1000`, `clock.py` trac
 
 ## Prerequisites
 
-1. **Factorio `2.0.77` base image:** Complete [Step 1 of the root README](../README.md#1-build-the-factorio-2077-base-image-one-time-setup) (`scripts/build-base-image.py`).
+1. **Factorio `2.1.25` base image:** Complete [Step 1 of the root README](../README.md#1-build-the-factorio-2125-base-image-one-time-setup) (`scripts/build-base-image.py`).
    - If you use a private container registry for remote runs, run `scripts/set-base-image.py <your-image>` **before** generating multi-agent tasks so generated `environment/Dockerfile`s inherit that base image.
 2. **Harbor Multiagent:** Install the multi-agent Harbor runner (single-agent upstream Harbor does not support `[agents.<service>]` seats):
    ```bash
@@ -126,7 +126,7 @@ Harbor Multiagent sums token usage and reported model cost across all seats into
 
 If a user asks you to set up and run a multi-agent team on FactorioBench:
 
-1. Verify the Factorio `2.0.77` base image exists (locally via `docker image inspect factorio-world:2.0.77`, or pushed to the user's private registry and applied via `python3 scripts/set-base-image.py <image>`).
+1. Verify the Factorio `2.1.25` base image exists (locally via `docker image inspect factorio-world:2.1.25`, or pushed to the user's private registry and applied via `python3 scripts/set-base-image.py <image>`).
 2. Verify `harbor` is installed from `olamlabs/harbor-multiagent` (`harbor --help` / `uv tool install git+https://github.com/olamlabs/harbor-multiagent`).
 3. Generate the requested task(s) with the requested team size:
    `python3 multi-agent/generate.py --seats <N> [--all | <slug> ...] [--force]`

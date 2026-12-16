@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the local Factorio 2.0.77 base image (`factorio-world:2.0.77`) from official archives.
+"""Build the local Factorio 2.1.25 base image (`factorio-world:2.1.25`) from official archives.
 
-The Factorio 2.0.77 headless server is freely downloadable from factorio.com.
-The Factorio 2.0.77 Linux desktop client (`alpha`) requires a licensed Factorio account
+The Factorio 2.1.25 headless server is freely downloadable from factorio.com.
+The Factorio 2.1.25 Linux desktop client (`alpha`) requires a licensed Factorio account
 or a locally supplied tarball. Built images contain proprietary Factorio binaries and
 must stay local or in a private registry.
 """
@@ -22,16 +22,16 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-FACTORIO_VERSION = "2.0.77"
+FACTORIO_VERSION = "2.1.25"
 ENGINE = {
     "headless": (
-        f"factorio-headless-{FACTORIO_VERSION}-linux64.tar.xz",
-        "c4efc11529f74d37c96933e291e0db73fd9f5aa4738913d9301b24680b3e947f",
+        f"factorio-headless_linux_{FACTORIO_VERSION}.tar.xz",
+        "78da2f5aa99e9e0af7586d6bf82c04aae91165d53036720dabb26e855688f3ae",
         f"https://factorio.com/get-download/{FACTORIO_VERSION}/headless/linux64",
     ),
     "alpha": (
-        f"factorio-alpha-{FACTORIO_VERSION}-linux64.tar.xz",
-        "2e7c26d999c140335abb82c5e642cdd4c98db559633562d7ad9844aff4f273ff",
+        f"factorio_linux_{FACTORIO_VERSION}.tar.xz",
+        "09d57c7b59c4d02b537e5ab5d50e68baa6c7bfb74f31bde99179da7b40b1ba27",
         f"https://factorio.com/get-download/{FACTORIO_VERSION}/alpha/linux64",
     ),
 }
@@ -184,12 +184,12 @@ def download_verified(
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Download/verify Factorio 2.0.77 archives and build factorio-world:2.0.77."
+        description="Download/verify Factorio 2.1.25 archives and build factorio-world:2.1.25."
     )
     ap.add_argument(
         "--tag",
         default=f"factorio-world:{FACTORIO_VERSION}",
-        help="Docker image tag to build (default: factorio-world:2.0.77)",
+        help="Docker image tag to build (default: factorio-world:2.1.25)",
     )
     ap.add_argument(
         "--push",
@@ -217,12 +217,12 @@ def main() -> None:
     ap.add_argument(
         "--client-tarball",
         type=Path,
-        help="Use an already-downloaded Factorio 2.0.77 Linux base-game (alpha, non-Space Age) tarball",
+        help="Use an already-downloaded Factorio 2.1.25 Linux base-game (alpha, non-Space Age) tarball",
     )
     ap.add_argument(
         "--server-tarball",
         type=Path,
-        help="Use an already-downloaded Factorio 2.0.77 Linux headless tarball",
+        help="Use an already-downloaded Factorio 2.1.25 Linux headless tarball",
     )
     args = ap.parse_args()
 
@@ -253,7 +253,7 @@ def main() -> None:
             auth = resolve_auth(args)
             if auth is None:
                 raise SystemExit(
-                    "Factorio 2.0.77 client tarball is not cached. Export FACTORIO_USERNAME + "
+                    "Factorio 2.1.25 client tarball is not cached. Export FACTORIO_USERNAME + "
                     "FACTORIO_TOKEN (from https://factorio.com/profile) or FACTORIO_PASSWORD, "
                     "or pass --client-tarball / --auth-file / --login."
                 )

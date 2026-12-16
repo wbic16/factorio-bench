@@ -55,13 +55,13 @@ def make_synthetic_fixture():
     handoff = {
         "ok": True, "sha256": SYNTH_SHA, "save": "handoff.zip", "bytes": 1024, "zip_crc_valid": True,
         "expected_seats": 1,
-        "frozen": {"tick": 3000, "paused": True, "engine": "2.0.77", "player_count": 1,
+        "frozen": {"tick": 3000, "paused": True, "engine": "2.1.25", "player_count": 1,
                    "connected_count": 1, "has_dst_world_inspect": True, "ticks_to_run": 0},
         "witness": {"character_unit": 121, "profiles": profiles, "schema_version": "v2", "shift_event": 232},
     }
     inspect = {
         "kind": "inspect", "world_id": "inspect", "completed": True, "dst_world": True,
-        "engine": "2.0.77", "source_sha256": SYNTH_SHA, "loaded_tick": 3000, "end_tick": 3000,
+        "engine": "2.1.25", "source_sha256": SYNTH_SHA, "loaded_tick": 3000, "end_tick": 3000,
         "bank_network": 3, "control_network": 17, "foreign_wires": {}, "missing_fixtures": {},
         "info_on_sensor": 0,
         "built": {"display-panel": 10},
@@ -214,7 +214,7 @@ def make_synthetic_fixture():
     for i, batch in enumerate(grade.batches(profiles)):
         traces[f"trace-batch{i + 1}.json"] = {
             "kind": "profiles", "world_id": f"batch{i + 1}", "completed": True,
-            "source_sha256": SYNTH_SHA, "engine": "2.0.77",
+            "source_sha256": SYNTH_SHA, "engine": "2.1.25",
             "loaded_tick": 3000, "first_tick": 3000, "end_tick": 10000,
             "profiles": [runs[p] for p in batch],
         }

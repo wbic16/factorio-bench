@@ -330,7 +330,7 @@ storage.started_at = game.tick
 player.print("Maintenance: green dispatch is stalled. Inspect the plant and restore its scheduled output without collateral work.")
 
 do
-  assert(script.active_mods.base == '2.0.77')
+  assert(script.active_mods.base == '2.1.25')
   local denied = {
     'import_blueprint_string','export_blueprint','alternative_copy','select_blueprint_entities','alt_select_blueprint_entities','open_item', 'import_blueprint', 'import_blueprints_filtered',
     'open_blueprint_library_gui', 'open_blueprint_record', 'grab_blueprint_record',

@@ -22,7 +22,7 @@ def make_synthetic_logs():
     handoff = {
         "ok": True, "mode": "live", "sha256": SYNTH_SHA, "save": "handoff.zip",
         "bytes": 1024, "zip_crc_valid": True, "expected_seats": 1,
-        "frozen": {"tick": 6637, "paused": True, "engine": "2.0.77", "player_count": 1,
+        "frozen": {"tick": 6637, "paused": True, "engine": "2.1.25", "player_count": 1,
                    "connected_count": 1, "has_dst_world_inspect": True, "ticks_to_run": 0},
         "witness": {
             "actor": {"index": 1, "name": "engineer", "connected": True, "controller_type": 1,
@@ -79,7 +79,7 @@ def make_synthetic_logs():
     ]
     trace = {
         "schema": "factory-repair-trace-v2", "world_id": grade.WORLD_ID,
-        "completed": True, "source_sha256": SYNTH_SHA, "engine": "2.0.77",
+        "completed": True, "source_sha256": SYNTH_SHA, "engine": "2.1.25",
         "init_tick": 6637, "commission_tick": 6637, "end_tick": 6637 + grade.GRADED_TICKS,
         "ticks": grade.GRADED_TICKS, "ghosts": 0,
         "_meta": {"source_sha256": SYNTH_SHA, "ticks_requested": grade.GRADED_TICKS + 1, "world_id": grade.WORLD_ID},

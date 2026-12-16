@@ -4,7 +4,7 @@ from pathlib import Path
 
 world = Path('/var/game/world')
 overlay = json.loads((world / 'overlay.json').read_text())
-assert overlay['engine'] == '2.0.77'
+assert overlay['engine'] == '2.1.25'
 target = world / 'scenario'
 for entry in overlay['copy']:
     data = (Path('/opt/factorio/server/data') / entry['from']).read_bytes()

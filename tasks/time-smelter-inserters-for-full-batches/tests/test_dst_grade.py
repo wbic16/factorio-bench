@@ -38,7 +38,7 @@ def make_inspect():
     modules = [{"name": "speed-module-3", "count": 2, "quality": "normal"}]
     return {
         "kind": "inspect", "completed": True, "source_sha256": SHA, "tick": 900, "loaded_tick": 900,
-        "mods": {"base": "2.0.77", "smelter-shift": "1.1.0"}, "furnace_speed": 1.4, "rosters": list(ROSTERS),
+        "mods": {"base": "2.1.25", "smelter-shift": "1.1.0"}, "furnace_speed": 1.4, "rosters": list(ROSTERS),
         "actor": {"valid": True, "reasons": {}, "seats": [{"index": 1}]},
         "permission_audit": {"valid": True, "errors": {}}, "players": [{"index": 1, "force": "player"}],
         "entities": entities, "sealed_wires": {}, "board_wires": {}, "exit_wires": {},
@@ -220,7 +220,7 @@ class GradeTest(unittest.TestCase):
             self.verdict()
 
     def test_missing_physics_mod_is_an_error(self):
-        self.inspect["mods"] = {"base": "2.0.77"}
+        self.inspect["mods"] = {"base": "2.1.25"}
         with self.assertRaises(RuntimeError):
             grade.check_inspect(self.inspect, self.manifest)
 

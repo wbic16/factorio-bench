@@ -157,7 +157,7 @@ local function reset_world(f)
 end
 
 script.on_init(function()
-  assert(script.active_mods.base=="2.0.77")
+  assert(script.active_mods.base=="2.1.25")
   local force=game.forces.player
   force.character_build_distance_bonus=26
   force.character_reach_distance_bonus=26

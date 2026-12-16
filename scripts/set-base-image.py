@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Update the default FACTORIO_BASE_IMAGE across all task Dockerfiles.
 
-Useful when mirroring your locally built `factorio-world:2.0.77` image into a private
+Useful when mirroring your locally built `factorio-world:2.1.25` image into a private
 registry for remote Harbor environments (Daytona, Modal, GKE, etc.).
 """
 
@@ -17,7 +17,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Set default FACTORIO_BASE_IMAGE in all tasks.")
     ap.add_argument(
         "image",
-        help="Full image reference (e.g. registry.example.com/<your-org>/factorio-world:2.0.77)",
+        help="Full image reference (e.g. registry.example.com/<your-org>/factorio-world:2.1.25)",
     )
     args = ap.parse_args()
 

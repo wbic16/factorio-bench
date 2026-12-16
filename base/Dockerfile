@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 FROM python:3.13-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b
 
-LABEL org.opencontainers.image.title="FactorioBench 2.0.77 base runtime" \
-      io.olamlabs.factorio.version="2.0.77"
+LABEL org.opencontainers.image.title="FactorioBench 2.1.25 base runtime" \
+      io.olamlabs.factorio.version="2.1.25"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates \
