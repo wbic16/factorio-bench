@@ -126,3 +126,36 @@ set: `base` only. The same latent issue applies to any other task
 whose world generation runs on the 2.1.25 server; each will need the
 same one-line pin when it is brought up. No other task is touched
 here.
+
+## 4. Wave-defense display pins: window class and version string
+
+Two more 2.0.77-era pins in
+`tasks/wave-defense/environment/display.py` broke the environment's
+startup under 2.1.25 — after the client had already joined (the mod
+fix in section 3 works: the server log shows `[JOIN] engineer joined
+the game`):
+
+1. **Window search.** `display.py` searched for the game window with
+   `xdotool search --onlyvisible --class "^factorio$"`. Factorio 2.1
+   moved to SDL3, which sets the window's WM_CLASS to
+   `("factorio", "com.factorio.Factorio")` — the *class* string is now
+   the reverse-DNS app id, so the anchored `^factorio$` class match
+   finds nothing and `start.sh` aborts before `/var/game/ready`. The
+   *instance* string is still `factorio` (verified live against the
+   2.1.25 client: `xwininfo` shows `("factorio"
+   "com.factorio.Factorio")`, and `--classname "^factorio$"` matches
+   exactly that one visible window). The search now uses
+   `--classname` with the same `^factorio$` pattern.
+2. **Version pin.** The client-log check still read
+   `Factorio 2\.0\.77 \(` — the section-1 sweep missed it because the
+   pattern is backslash-escaped in the source, so the literal `2.0.77`
+   replacement never matched it. It now pins `Factorio 2\.1\.25 \(`,
+   matching the real client log line (`Factorio 2.1.25 (build 88022,
+   linux64, full)`). The failure message already said 2.1.25; only the
+   regex was stale.
+
+All other display pins (geometry, DPI, UI scale, fullscreen/vsync,
+`Video driver: x11`) were re-verified against a real 2.1.25 client
+log and hold unchanged. Same latent-issue note as section 3: every
+task ships its own `display.py`, and each will need the same two-line
+treatment when it is brought up on 2.1.25.
