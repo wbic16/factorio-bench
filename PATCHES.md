@@ -93,3 +93,36 @@ ships Wube's 2.1.25 scenario files exactly as pinned. Also new in the
 2.1.25 scenario directory, neither pinned nor copied by the overlay:
 `base/scenarios/wave-defense/image.png` (scenario preview image). No
 scenario files were removed in 2.1.25.
+
+## 3. Wave-defense mod-lists: pin `recycler` disabled
+
+Factorio 2.1.25's headless (server) install ships a bundled `recycler`
+mod in its data directory (`/opt/factorio/server/data/recycler`). The
+2.0.77 server install did not, and the 2.1.25 desktop client install
+does not ship the expansion mod folders at all (its data directory
+holds `base` and `core` only). Neither shipped wave-defense mod-list
+mentioned `recycler`.
+
+Factorio's mod manager auto-discovers bundled mods that are missing
+from `mod-list.json` and enables them by default. So when
+`make-world.sh` ran the 2.1.25 server with `--scenario2map` during the
+environment image build, the generation server activated `recycler`,
+rewrote `/var/game/server/mods/mod-list.json` inside the image with
+`recycler` enabled (the file in the built image is Factorio's own
+pretty-printed rewrite of the shipped one-line JSON — the rewrite is
+the evidence), and recorded `recycler` in the generated `task.zip`
+(`recycler` strings throughout `level-init.dat`). At runtime the
+server loaded `recycler` to match the save, and the base-only client
+could not follow: its log stops at "Mod recycler requires Space Age
+expansion" and it never joins, so `/var/game/ready` is never set.
+
+Fix: both shipped wave-defense mod-lists —
+`tasks/wave-defense/environment/game/server/mods/mod-list.json` and
+`tasks/wave-defense/environment/game/mods/mod-list.json` — now list
+`{"name":"recycler","enabled":false}` explicitly, between `quality`
+and `space-age`. The generation server therefore keeps `recycler`
+off, and the generated save's active mod set is exactly the shipped
+set: `base` only. The same latent issue applies to any other task
+whose world generation runs on the 2.1.25 server; each will need the
+same one-line pin when it is brought up. No other task is touched
+here.
