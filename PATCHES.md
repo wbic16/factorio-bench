@@ -61,3 +61,35 @@ itself must be supplied by a licensed account — place it at
 Validation: `scripts/validate.py` passes every version check on this
 branch; its only remaining complaints (no Lua syntax checker installed on
 the staging node) are identical on unmodified `main`.
+
+## 2. Wave-defense scenario pins moved to the 2.1.25 files
+
+`tasks/wave-defense/environment/stage-scenario.py` verifies every file it
+copies from the engine's data directory against SHA-256 pins in
+`tasks/wave-defense/environment/world/overlay.json`. Wube changed two of
+the six pinned files in 2.1.25, so the environment build failed at the
+first mismatch. The pin mechanism is unchanged; two pin values moved,
+computed from the actual files in the 2.1.25 client tarball
+(`factorio_linux_2.1.25.tar.xz`, Wube checksum
+`09d57c7b59c4d02b537e5ab5d50e68baa6c7bfb74f31bde99179da7b40b1ba27`):
+
+- `base/scenarios/wave-defense/locale/en/wave-defense.cfg`:
+  `3d3b9fd114a1fa6df7459e8f50e1075ed1ae6a9344b9c3d68c4b8cb6abf61bc5` →
+  `899a830fdd165a941c8d64519133aa82e62cf1912a8610bcbe82313db8949041`
+  (whitespace only: a stray leading space removed, trailing newline added)
+- `base/script/wave-defense/wave_defense.lua`:
+  `5bf5cda33333da9971f86f0f1d7998c0b2357546b27fdd8fcd745bc187748215` →
+  `63f97e3334d06fe685bc8465be6ddd2f966b3d7bfb1756aec117520c2e6694eb`
+  (three small hunks: `player.spectator = true` removed before the god
+  controller switch, `silo.minable` → `silo.minable_flag`, and a block of
+  commented-out steering settings deleted. All seven overlay edit anchors
+  in `overlay.json` still occur exactly once in the 2.1.25 file, verified
+  before re-pinning.)
+
+The other four pins (blueprint.zip, description.json,
+wave_defense_config.lua, wave_defense_upgrades.lua) still match 2.1.25
+byte-for-byte and did not move. No scenario logic was altered: the fork
+ships Wube's 2.1.25 scenario files exactly as pinned. Also new in the
+2.1.25 scenario directory, neither pinned nor copied by the overlay:
+`base/scenarios/wave-defense/image.png` (scenario preview image). No
+scenario files were removed in 2.1.25.

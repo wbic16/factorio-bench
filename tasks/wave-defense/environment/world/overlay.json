@@ -14,12 +14,12 @@
     {
       "from": "base/scenarios/wave-defense/locale/en/wave-defense.cfg",
       "to": "locale/en/wave-defense.cfg",
-      "sha256": "3d3b9fd114a1fa6df7459e8f50e1075ed1ae6a9344b9c3d68c4b8cb6abf61bc5"
+      "sha256": "899a830fdd165a941c8d64519133aa82e62cf1912a8610bcbe82313db8949041"
     },
     {
       "from": "base/script/wave-defense/wave_defense.lua",
       "to": "wave_defense.lua",
-      "sha256": "5bf5cda33333da9971f86f0f1d7998c0b2357546b27fdd8fcd745bc187748215"
+      "sha256": "63f97e3334d06fe685bc8465be6ddd2f966b3d7bfb1756aec117520c2e6694eb"
     },
     {
       "from": "base/script/wave-defense/wave_defense_config.lua",
